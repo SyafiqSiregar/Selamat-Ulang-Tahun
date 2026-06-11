@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Untuk Zaskya</title>
+  <meta name="description" content="Selamat Ulang Tahun, Zaskya Amelia">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>♡</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Inter:wght@300;400&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Confetti Canvas -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Music Player -->
+  <div class="music-player" id="musicPlayer">
+    <div class="music-icon" id="musicIcon">
+      <svg id="playIcon" viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>
+      <svg id="pauseIcon" viewBox="0 0 24 24" style="display:none"><rect x="5" y="3" width="4" height="18"/><rect x="15" y="3" width="4" height="18"/></svg>
+    </div>
+    <div class="music-info">
+      <span class="music-title">everything u are</span>
+      <span class="music-artist">Hindia</span>
+    </div>
+  </div>
+
+  <!-- Hidden YouTube Player -->
+  <div id="ytplayer" style="position: absolute; top: -9999px; left: -9999px;"></div>
+
+  <!-- Background Particles & Shade -->
+  <div class="ambient-shade"></div>
+  <canvas id="starfield"></canvas>
+
+  <!-- Section 1: Intro -->
+  <section id="intro">
+    <p class="intro-greeting">happy birthday</p>
+    <span class="intro-date">12 . 06 . 2026</span>
+    <h1 class="intro-name">Zaskya Amelia</h1>
+    <p class="intro-sub">ada sesuatu untukmu</p>
+    <button class="intro-btn intro-btn-pulse" id="btnBuka" onclick="startExperience()">buka</button>
+  </section>
+
+  <!-- Section 2: Envelope -->
+  <section id="envelope-section" class="section-hidden">
+    <div class="envelope-scene">
+      <div class="envelope" id="envelope" onclick="openEnvelope()">
+        <div class="env-flap"></div>
+        <div class="env-body"></div>
+        <div class="env-paper">
+          <p>ini buat kamu,<br>baca pelan-pelan ya</p>
+        </div>
+      </div>
+      <p class="env-hint" id="envHint">ketuk untuk membuka</p>
+    </div>
+    <button class="env-continue" id="envContinue" onclick="scrollToSection('timeline-section')">scroll ke bawah</button>
+  </section>
+
+  <!-- Section 3: Timeline -->
+  <section id="timeline-section" class="section-hidden">
+    <p class="timeline-title">perjalanan kita</p>
+    <div class="timeline">
+      <div class="timeline-item" data-anim>
+        <span class="timeline-label">awal</span>
+        <p class="timeline-text">SMA — awal dari semuanya</p>
+      </div>
+      <div class="timeline-item" data-anim>
+        <span class="timeline-label">kemudian</span>
+        <p class="timeline-text">mulai dekat — dan semuanya jadi berbeda</p>
+      </div>
+      <div class="timeline-item" data-anim>
+        <span class="timeline-label">2 tahun</span>
+        <p class="timeline-text">bersama — masih terasa seperti awal</p>
+      </div>
+      <div class="timeline-item" data-anim>
+        <span class="timeline-label">hari ini</span>
+        <p class="timeline-text">selamat ulang tahun</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: Gallery -->
+  <div class="elegant-divider"><span>✦</span></div>
+  <section id="gallery-section" class="section-hidden">
+    <p class="gallery-title">beberapa momen kita</p>
+    <div class="gallery-grid">
+      <div class="gallery-item" data-anim onclick="this.classList.toggle('flipped')">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <img class="gallery-img" id="photo1" src="1.jpeg" alt="foto bersama 1">
+          </div>
+          <div class="flip-back">
+            <p>"setiap detik bareng kamu selalu berharga buat aku"</p>
+          </div>
+        </div>
+        <p class="gallery-caption">kita agy mamammm</p>
+      </div>
+      <div class="gallery-item" data-anim onclick="this.classList.toggle('flipped')">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <img class="gallery-img" id="photo2" src="2.jpeg" alt="foto bersama 2">
+          </div>
+          <div class="flip-back">
+            <p>"momen yang nggak akan pernah aku lupakan"</p>
+          </div>
+        </div>
+        <p class="gallery-caption">nontonnn pertama kali</p>
+      </div>
+      <div class="gallery-item" data-anim onclick="this.classList.toggle('flipped')">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <img class="gallery-img" id="photo3" src="3.jpeg" alt="foto bersama 3">
+          </div>
+          <div class="flip-back">
+            <p>"terima kasih udah selalu ada dan jadi bagian dari cerita hidupku"</p>
+          </div>
+        </div>
+        <p class="gallery-caption">saksi perjalanan hidup</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 5: Quiz -->
+  <div class="elegant-divider"><span>✦</span></div>
+  <section id="quiz-section" class="section-hidden">
+    <div class="quiz-container" id="quizContainer">
+      <p class="quiz-header">seberapa kenal kamu sama aku?</p>
+      <p class="quiz-counter" id="quizCounter">1 / 5</p>
+      <p class="quiz-question" id="quizQuestion"></p>
+      <div class="quiz-options" id="quizOptions"></div>
+    </div>
+    <div class="quiz-result" id="quizResult">
+      <p class="quiz-score" id="quizScore"></p>
+      <p class="quiz-message" id="quizMessage"></p>
+      <button class="quiz-next" onclick="scrollToSection('letter-section')">lanjut</button>
+    </div>
+  </section>
+
+  <!-- Section 6: Letter -->
+  <div class="elegant-divider"><span>✦</span></div>
+  <section id="letter-section" class="section-hidden">
+    <div class="letter-card" id="letterCard">
+      <p class="letter-to">Zaskya,</p>
+      <p class="letter-body" id="letterBody">Haiii, Selamat ulang tahun yaa sayangku. Semoga di momen bertambah umur ini kamu bisa menjadi pribadi yang lebih unggul dari sebelumnya, Aku gatau harus mengutarakan apa lagi semua tentang kamu, tentang kita adalah waktu yang ga pernah aku sesali di hidupku. Maaf cuma bisa kasi ungkapan yang sederhana. Aku rasa aku juga orang yang masih terlalu banyak kurangnya. Maaf selalu jadi tempat keluh kesahku dan udah mau nemenin aku di titik titik terendah dalam hidupku. Ga akan habis rasanya ucaapan terimasakih ku ke kamu. Sehat selalu Tujuan Hidupku ! Ily 9999</p>
+      <p class="letter-from">— Syafiq</p>
+    </div>
+  </section>
+
+  <!-- Section 7: Candle -->
+  <section id="candle-section" class="section-hidden">
+    <p class="candle-hint" id="candleHint">ketuk lilin untuk meniup</p>
+
+    <div class="cake-container" id="cakeContainer" onclick="blowCandle()">
+      <div class="cake">
+        <div class="candle-stick">
+          <div class="flame-wrap" id="flameWrap">
+            <div class="flame"></div>
+          </div>
+          <div class="smoke" id="smoke"></div>
+        </div>
+      </div>
+      <div class="cake-base"></div>
+    </div>
+    <p class="wish-text" id="wishText">make a wish</p>
+  </section>
+
+  <!-- Section 8: Closing -->
+  <section id="closing-section" class="section-hidden">
+    <h2 class="closing-text">Happy Birthday, Zaskya</h2>
+    <p class="closing-sub">semoga semua yang kamu harapkan, jadi kenyataan</p>
+    <p class="closing-from">— Syafiq</p>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
